@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ripasso a casa</title>
+<meta name="claude:search" content="Sito scolastico di ripasso per studenti della scuola media, organizzato per classe, disciplina e argomento. Ogni sotto-argomento si espande e mostra una breve spiegazione, una mappa, un video e un link agli esercizi. Contiene aritmetica: frazioni in prima e proporzioni in seconda.">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--accent:#2563eb;--soft:#e8efff;--line:#e5e7eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#7aa2ff;--soft:#26324d;--line:#374151;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#7aa2ff;--soft:#26324d;--line:#374151;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.4rem}
+header h1 a{color:inherit;text-decoration:none}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-top:4px}
+nav.crumbs a{color:var(--accent);text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
+h2{font-size:1.2rem;margin:16px 0 12px}
+.grid{display:grid;gap:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--text);text-decoration:none;font-weight:600}
+.tile small{display:block;color:var(--muted);font-weight:400}
+.tile:hover{border-color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details[open] summary{background:var(--soft)}
+.body{padding:4px 18px 18px}
+.body h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.body p{margin:0 0 8px}
+.ph{border:2px dashed var(--line);border-radius:10px;padding:28px 12px;text-align:center;color:var(--muted);font-size:.9rem}
+.body img{max-width:100%;border-radius:10px}
+.video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px}
+:root[data-theme="dark"] .btn{color:#111827}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#111827}}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="#">📘 Ripasso a casa</a></h1>
+  <nav class="crumbs" id="crumbs"></nav>
+</header>
+<main id="app"></main>
+
+<script>
+/* ============================================================
+   QUI SI AGGIORNANO I CONTENUTI (non serve toccare il resto)
+   Per ogni sotto-argomento:
+     titolo   = nome
+     spiega   = microspiegazione (con \n per andare a capo)
+     mappa    = nome file immagine (es. "mappa.png") oppure link (es. a un PDF), oppure ""
+     video    = link o codice YouTube, oppure ""
+     esercizi = link agli esercizi, oppure ""
+   Gli id (anno, disciplina, argomento) non devono contenere trattini.
+   ============================================================ */
+const ANNI = [
+  { id: "prima", nome: "1ª media", discipline: [
+    { id: "aritmetica", nome: "Aritmetica", argomenti: [
+      { id: "frazioni", nome: "Le frazioni", sotto: [
+        { titolo: "Cos'è una frazione",
+          spiega: "Una frazione divide un intero in parti uguali. Il denominatore dice in quante parti è diviso l'intero, il numeratore quante parti prendiamo.",
+          mappa: "", video: "", esercizi: "" },
+        { titolo: "Semplificare una frazione",
+          spiega: "Semplificare significa dividere numeratore e denominatore per lo stesso numero (un divisore comune), ottenendo una frazione equivalente più semplice. Si continua fino a quando non si può più: la frazione è ridotta ai minimi termini.",
+          mappa: "", video: "", esercizi: "" },
+        { titolo: "Frazioni equivalenti",
+          spiega: "Due frazioni sono equivalenti se rappresentano la stessa parte dell'intero. Si ottengono moltiplicando o dividendo numeratore e denominatore per lo stesso numero (diverso da zero).",
+          mappa: "", video: "", esercizi: "" },
+        { titolo: "Confrontare le frazioni",
+          spiega: "Per confrontare due frazioni si riducono allo stesso denominatore: a parità di denominatore è maggiore quella con il numeratore più grande.",
+          mappa: "", video: "", esercizi: "" },
+        { titolo: "Operazioni con le frazioni",
+          spiega: "Addizione e sottrazione: stesso denominatore (si trova il m.c.m.), poi si sommano o sottraggono i numeratori.\nMoltiplicazione: numeratore per numeratore, denominatore per denominatore.\nDivisione: si moltiplica per la frazione inversa.",
+          mappa: "", video: "", esercizi: "" },
+        { titolo: "Espressioni con le frazioni",
+          spiega: "Si risolvono rispettando l'ordine: prima le parentesi (tonde, quadre, graffe), poi moltiplicazioni e divisioni, infine addizioni e sottrazioni. Ricorda di semplificare a ogni passaggio.",
+          mappa: "", video: "", esercizi: "" }
+      ]}
+    ]},
+    { id: "geometria", nome: "Geometria", argomenti: [] },
+    { id: "scienze", nome: "Scienze", argomenti: [] }
+  ]},
+  { id: "seconda", nome: "2ª media", discipline: [
+    { id: "aritmetica", nome: "Aritmetica", argomenti: [
+      { id: "proporzioni", nome: "Le proporzioni", sotto: [
+        { titolo: "Che cos'è una proporzione",
+          spiega: "Richiamo: il rapporto tra due numeri a e b (con b diverso da 0) è il loro quoziente a : b, cioè la frazione a/b.\nUna proporzione è l'uguaglianza tra due rapporti: a : b = c : d (si legge «a sta a b come c sta a d»). Esempio: 6 : 3 = 10 : 5.\nI nomi dei termini: a e c sono gli antecedenti, b e d i conseguenti; a e d sono gli estremi, b e c sono i medi.",
+          mappa: "", video: "", esercizi: "" },
+        { titolo: "Proprietà fondamentale e verifica",
+          spiega: "In ogni proporzione il prodotto dei medi è uguale al prodotto degli estremi: a : b = c : d  →  b · c = a · d.\nSi usa anche per verificare se quattro numeri, presi in un certo ordine, formano una proporzione: si calcolano i due prodotti e si confrontano.\nEsempio: 12 : 8 = 9 : 6 è una proporzione, perché 8 · 9 = 72 e 12 · 6 = 72. Invece 3 : 5 = 4 : 7 non lo è, perché 5 · 4 = 20 e 3 · 7 = 21.",
+          mappa: "", video: "", esercizi: "" },
+        { titolo: "Calcolo del termine incognito",
+          spiega: "Estremo incognito: si moltiplicano i medi e si divide per l'estremo noto.\nMedio incognito: si moltiplicano gli estremi e si divide per il medio noto.\nEsempio (estremo): x : 9 = 12 : 18  →  x = (9 · 12) : 18 = 6.\nEsempio (medio): 5 : x = 20 : 12  →  x = (5 · 12) : 20 = 3.",
+          mappa: "", video: "", esercizi: "" },
+        { titolo: "Proporzioni continue e medio proporzionale",
+          spiega: "Una proporzione è continua quando ha i medi uguali: a : b = b : d.\nIl termine ripetuto b è il medio proporzionale tra a e d. Per la proprietà fondamentale b · b = a · d, quindi b è la radice quadrata del prodotto degli estremi.\nEsempio: 4 : 6 = 6 : 9 è continua, perché 6 · 6 = 36 e 4 · 9 = 36. Il medio proporzionale tra 4 e 9 è 6.",
+          mappa: "", video: "", esercizi: "" }
+      ]}
+    ]},
+    { id: "geometria", nome: "Geometria", argomenti: [] },
+    { id: "scienze", nome: "Scienze", argomenti: [] }
+  ]},
+  { id: "terza", nome: "3ª media", discipline: [
+    { id: "aritmetica", nome: "Aritmetica", argomenti: [] },
+    { id: "geometria", nome: "Geometria", argomenti: [] },
+    { id: "scienze", nome: "Scienze", argomenti: [] }
+  ]}
+];
+/* ============================================================ */
+
+const app = document.getElementById("app");
+const crumbs = document.getElementById("crumbs");
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function safe(u){u=String(u).trim();return /^\s*javascript:/i.test(u)?"":u;}
+function tile(href,t,sub){return `<a class="tile" href="#${href}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</a>`;}
+function ytId(v){
+  v=String(v).trim();
+  if(/^[\w-]{11}$/.test(v)) return v;
+  const m=v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m?m[1]:"";
+}
+function btn(url,label){return `<a class="btn" href="${esc(safe(url))}" target="_blank" rel="noopener">${label}</a>`;}
+
+function blocco(s){
+  const par = s.spiega.split("\n").map(p=>`<p>${esc(p)}</p>`).join("");
+  let mappa = `<div class="ph">🗺️ Mappa in arrivo</div>`;
+  if(s.mappa){
+    mappa = /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(s.mappa)
+      ? `<img src="${esc(safe(s.mappa))}" alt="Mappa: ${esc(s.titolo)}">`
+      : btn(s.mappa,"🗺️ Apri la mappa");
+  }
+  let video = `<div class="ph">🎬 Video in arrivo</div>`;
+  if(s.video){
+    const id=ytId(s.video);
+    video = id
+      ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="Video: ${esc(s.titolo)}" allowfullscreen loading="lazy"></iframe></div>`
+      : btn(s.video,"🎬 Guarda il video");
+  }
+  const esercizi = s.esercizi ? btn(s.esercizi,"✏️ Vai agli esercizi") : `<div class="ph">✏️ Esercizi in arrivo</div>`;
+  return `<details><summary>${esc(s.titolo)}</summary><div class="body">
+    <h3>In breve</h3>${par}
+    <h3>Mappa</h3>${mappa}
+    <h3>Video</h3>${video}
+    <h3>Esercizi</h3>${esercizi}
+  </div></details>`;
+}
+
+function render(){
+  const [a,d,t] = (location.hash.slice(1)||"").split("-");
+  const anno = ANNI.find(x=>x.id===a);
+  const disc = anno && anno.discipline.find(x=>x.id===d);
+  const arg = disc && disc.argomenti.find(x=>x.id===t);
+  let html="", path=[`<a href="#">Home</a>`];
+  if(arg){
+    path.push(`<a href="#${a}">${esc(anno.nome)}</a>`,`<a href="#${a}-${d}">${esc(disc.nome)}</a>`);
+    html=`<h2>${esc(arg.nome)}</h2>`+arg.sotto.map(blocco).join("");
+  } else if(disc){
+    path.push(`<a href="#${a}">${esc(anno.nome)}</a>`);
+    html=`<h2>${esc(disc.nome)}</h2>`+(disc.argomenti.length
+      ? `<div class="grid">`+disc.argomenti.map(x=>tile(`${a}-${d}-${x.id}`,x.nome,x.sotto.length+" sotto-argomenti")).join("")+`</div>`
+      : `<div class="ph">Contenuti in arrivo</div>`);
+  } else if(anno){
+    html=`<h2>${esc(anno.nome)}</h2><div class="grid">`+anno.discipline.map(x=>tile(`${a}-${x.id}`,x.nome,x.argomenti.length?x.argomenti.map(y=>y.nome).join(" · "):"in arrivo")).join("")+`</div>`;
+  } else {
+    html=`<h2>Scegli la tua classe</h2><div class="grid">`+ANNI.map(x=>tile(x.id,x.nome)).join("")+`</div>`;
+  }
+  crumbs.innerHTML=path.length>1?path.join(" › "):"";
+  app.innerHTML=html;
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
